@@ -1,0 +1,34 @@
+CREATE DATABASE IF NOT EXISTS clinica_veterinaria;
+USE clinica_veterinaria;
+
+CREATE TABLE IF NOT EXISTS usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    senha VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS tutores (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    cpf VARCHAR(255) NOT NULL,
+    telefone VARCHAR(20) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS pets (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    especie VARCHAR(50) NOT NULL,
+    tutor_id INT NOT NULL,
+    FOREIGN KEY (tutor_id) REFERENCES tutores(id) ON DELETE CASCADE
+);
+
+
+CREATE TABLE IF NOT EXISTS agendamentos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    data_agendamento DATETIME NOT NULL,
+    tutor_id INT NOT NULL,
+    pet_id INT NOT NULL,
+    FOREIGN KEY (tutor_id) REFERENCES tutores(id) ON DELETE CASCADE,
+    FOREIGN KEY (pet_id) REFERENCES pets(id) ON DELETE CASCADE
+);
